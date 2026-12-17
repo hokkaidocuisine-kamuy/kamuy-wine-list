@@ -1,440 +1,183 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WINE LIST | HOKKAIDO CUISINE KAMUY</title>
+<meta name="theme-color" content="#34483b">
+<title>KAMUY WINE LIST | HOKKAIDO CUISINE</title>
 <style>
-:root {
-  --bg: #f5f2eb;
-  --paper: #fffdf8;
-  --ink: #302e28;
-  --muted: #817d70;
-  --green: #344b3c;
-  --line: #ded9cd;
-  --gold: #a58b5c;
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: "Helvetica Neue", Arial, "Noto Sans JP", sans-serif;
-}
-header {
-  text-align: center;
-  padding: 42px 18px 28px;
-  background: var(--green);
-  color: #fffdf8;
-}
-.eyebrow {
-  font-size: 10px;
-  letter-spacing: 4px;
-  opacity: .8;
-}
-h1 {
-  font-family: Georgia, serif;
-  font-size: 30px;
-  font-weight: 400;
-  letter-spacing: 3px;
-  margin: 14px 0 7px;
-}
-.subtitle {
-  font-size: 11px;
-  letter-spacing: 2px;
-  opacity: .85;
-}
-.topline {
-  width: 42px;
-  height: 1px;
-  background: var(--gold);
-  margin: 22px auto 0;
-}
-.toolbar {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 12px;
-  padding: 20px 12px;
-}
-.toolbar button {
-  border: 1px solid var(--green);
-  background: transparent;
-  color: var(--green);
-  padding: 9px 22px;
-  border-radius: 30px;
-  font-size: 12px;
-  cursor: pointer;
-}
-.toolbar button.active {
-  background: var(--green);
-  color: white;
-}
-#status {
-  text-align: center;
-  color: var(--muted);
-  font-size: 12px;
-  padding: 15px;
-}
-main {
-  max-width: 1100px;
-  margin: auto;
-  padding: 0 18px 70px;
-}
-.category {
-  margin: 30px 0 42px;
-}
-.category-heading {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  margin-bottom: 18px;
-}
-.category-heading h2 {
-  font-family: Georgia, serif;
-  font-size: 21px;
-  font-weight: 400;
-  margin: 0;
-  color: var(--green);
-}
-.category-heading span {
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: var(--muted);
-}
-.wine-track {
-  display: flex;
-  gap: 17px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  padding: 3px 2px 18px;
-  scrollbar-width: thin;
-}
-.wine-card {
-  flex: 0 0 250px;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  scroll-snap-align: start;
-}
-.wine-photo {
-  width: 100%;
-  height: 245px;
-  background: #e9e5dc;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  color: #8b887e;
-  font-family: Georgia, serif;
-  font-size: 13px;
-}
-.wine-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-.wine-info { padding: 18px; }
-.wine-name {
-  font-family: Georgia, serif;
-  font-size: 19px;
-  line-height: 1.4;
-  margin: 0 0 5px;
-}
-.wine-producer {
-  font-size: 11px;
-  color: var(--muted);
-  margin-bottom: 13px;
-}
-.wine-origin {
-  font-size: 11px;
-  line-height: 1.7;
-  color: var(--muted);
-}
-.prices {
-  display: flex;
-  gap: 16px;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  margin: 15px 0;
-  padding: 12px 0;
-}
-.price-label {
-  display: block;
-  font-size: 9px;
-  color: var(--muted);
-  margin-bottom: 4px;
-}
-.price-value {
-  font-family: Georgia, serif;
-  font-size: 16px;
-}
-.details-button {
-  width: 100%;
-  background: transparent;
-  border: 1px solid var(--green);
-  color: var(--green);
-  padding: 10px;
-  cursor: pointer;
-  font-size: 11px;
-  letter-spacing: 1px;
-}
-.details {
-  display: none;
-  margin-top: 15px;
-  font-size: 12px;
-  line-height: 1.8;
-}
-.details.open { display: block; }
-.detail-label {
-  color: var(--gold);
-  font-size: 10px;
-  letter-spacing: 1px;
-  margin-top: 12px;
-}
-.empty {
-  text-align: center;
-  padding: 50px 10px;
-  color: var(--muted);
-  font-size: 13px;
-}
-footer {
-  text-align: center;
-  background: var(--green);
-  color: #fffdf8;
-  padding: 28px 15px;
-  font-family: Georgia, serif;
-  font-size: 12px;
-  letter-spacing: 2px;
-}
-@media (max-width: 600px) {
-  header { padding-top: 34px; }
-  h1 { font-size: 25px; }
-  .wine-card { flex-basis: 78vw; }
-  .wine-photo { height: 230px; }
-}
+:root{--green:#34483b;--deep:#25372d;--cream:#eee9de;--paper:#f8f6f0;--muted:#77796f;--line:#d8d2c5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--deep);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}
+header{padding:28px 20px 18px;text-align:center;background:var(--green);color:#f8f6f0}
+.eyebrow{font-size:10px;letter-spacing:.24em;opacity:.8}
+.brand{font:500 30px Georgia,serif;letter-spacing:.13em;margin:7px 0}
+.sub{font:17px Georgia,serif;letter-spacing:.18em}
+.language{display:flex;justify-content:center;gap:7px;padding:12px;background:var(--paper)}
+.language button{border:1px solid var(--line);border-radius:30px;padding:6px 13px;background:transparent;color:var(--green);font-size:11px}
+.language button.active{background:var(--green);color:white;border-color:var(--green)}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;background:var(--paper);position:sticky;top:0;z-index:3;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{border:1px solid var(--line);border-radius:30px;padding:9px 15px;background:transparent;color:var(--green);white-space:nowrap;font-size:12px}
+nav button.active{background:var(--green);color:white;border-color:var(--green)}
+main{max-width:760px;margin:auto;padding:20px 16px 60px}
+.sectionhead{text-align:center;margin:12px 0 18px}
+.sectionhead small{letter-spacing:.2em;color:var(--muted)}
+h1{font:26px Georgia,serif;font-weight:400;margin:7px}
+.small{font-size:11px;color:var(--muted);line-height:1.7}
+.carousel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 16px;scrollbar-width:thin}
+.winecard{flex:0 0 min(82vw,390px);scroll-snap-align:center;background:var(--paper);border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.photo{height:245px;background:#d9d4c8;display:flex;align-items:center;justify-content:center;color:#777;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.cardbody{padding:17px 18px 20px}
+.tag{font-size:10px;letter-spacing:.18em;color:#77816f}
+.wineName{font:26px Georgia,serif;margin:7px 0;line-height:1.35}
+.jp{color:var(--muted);font-size:13px;line-height:1.7}
+.price{font-size:15px;line-height:1.8;margin:13px 0;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.detail{font-size:13px;line-height:1.8;white-space:pre-wrap;margin-top:12px}
+.detail-label{font-size:10px;letter-spacing:.14em;color:#77816f;margin-bottom:3px}
+.meta{font-size:12px;line-height:1.8;color:#62685e;margin-top:12px}
+.dots{text-align:center;color:var(--muted);font-size:12px;padding:0 0 12px}
+.empty{text-align:center;padding:35px 15px;color:var(--muted);font-size:13px;background:var(--paper);border-radius:12px}
+footer{text-align:center;color:var(--muted);font:11px Georgia,serif;letter-spacing:.12em;padding:20px}
+@media(min-width:600px){.photo{height:285px}.winecard{flex-basis:360px}}
 </style>
 </head>
 <body>
-
-<header>
-  <div class="eyebrow">HOKKAIDO CUISINE</div>
-  <h1>KAMUY WINE LIST</h1>
-  <div class="subtitle">北海道の食とワインを楽しむ</div>
-  <div class="topline"></div>
-</header>
-
-<div class="toolbar">
-  <button id="jaBtn" class="active" onclick="setLanguage('ja')">日本語</button>
-  <button id="enBtn" onclick="setLanguage('en')">ENGLISH</button>
-</div>
-
-<div id="status">ワインリストを読み込んでいます...</div>
-<main id="wineList"></main>
-
-<footer>HOKKAIDO CUISINE KAMUY</footer>
-
+<header><div class="eyebrow">HOKKAIDO CUISINE</div><div class="brand">KAMUY</div><div class="sub">WINE LIST</div><div class="eyebrow" style="margin-top:10px">WINE &amp; FOOD PAIRING</div></header>
+<div class="language"><button id="jaBtn" class="active" type="button">日本語</button><button id="enBtn" type="button">ENGLISH</button></div>
+<nav id="tabs" aria-label="Wine categories"></nav>
+<main>
+<section id="public">
+ <div class="sectionhead"><small>THIS WEEK'S SELECTION</small><h1 id="sectionTitle">今週のワイン</h1><div class="small" id="instruction">気になるワインを左右にスワイプしてご覧ください。</div></div>
+ <div class="carousel" id="cards"></div><div class="dots" id="count"></div>
+</section>
+</main>
+<footer>HOKKAIDO CUISINE KAMUY · WINE LIST</footer>
 <script>
 const API_URL = "https://script.google.com/macros/s/AKfycbxMdsJrXoz2l9Vvw4rlYdHigPgDghGZeI_90s7mxz_i6vQ4kUb32zKRKTq-HMuIfbHZyA/exec";
-
-let currentLanguage = "ja";
+const CATEGORY_ORDER = ["ALL","赤ワイン","白ワイン","オレンジワイン","ロゼワイン","スパークリングワイン","デザートワイン"];
+const CATEGORY_EN = {"ALL":"ALL","赤ワイン":"RED","白ワイン":"WHITE","オレンジワイン":"ORANGE","ロゼワイン":"ROSÉ","スパークリングワイン":"SPARKLING","デザートワイン":"DESSERT"};
 let wines = [];
-
-function getValue(obj, keys) {
-  for (const key of keys) {
-    if (obj && obj[key] !== undefined && obj[key] !== null && obj[key] !== "") {
-      return obj[key];
-    }
-  }
+let selected = "ALL";
+let language = "ja";
+function value(obj, keys) {
+  for (const key of keys) if (obj && obj[key] !== undefined && obj[key] !== null && obj[key] !== "") return obj[key];
   return "";
 }
-
-function normalizeWine(w) {
+function normalize(w) {
   return {
-    category: getValue(w, ["category", "カテゴリー"]),
-    nameJa: getValue(w, ["name", "wineName", "ワイン名"]),
-    nameEn: getValue(w, ["nameEn", "wineNameEn", "Wine Name (EN)"]),
-    producerJa: getValue(w, ["producer", "生産者"]),
-    producerEn: getValue(w, ["producerEn", "Producer (EN)"]),
-    regionJa: getValue(w, ["region", "産地・国"]),
-    regionEn: getValue(w, ["regionEn", "Region / Country (EN)"]),
-    vintage: getValue(w, ["vintage", "ヴィンテージ"]),
-    grapeJa: getValue(w, ["grape", "品種"]),
-    grapeEn: getValue(w, ["grapeEn", "Grape Varieties (EN)"]),
-    glass: getValue(w, ["glassPrice", "glass", "グラス価格"]),
-    bottle: getValue(w, ["bottlePrice", "bottle", "ボトル価格"]),
-    notesJa: getValue(w, ["notes", "tastingNotes", "香り・味わい"]),
-    notesEn: getValue(w, ["notesEn", "tastingNotesEn", "Tasting Notes (EN)"]),
-    pairingJa: getValue(w, ["pairing", "foodPairing", "料理ペアリング"]),
-    pairingEn: getValue(w, ["pairingEn", "foodPairingEn", "Food Pairing (EN)"]),
-    photo: getValue(w, ["photoUrl", "photo", "写真URL"]),
-    order: Number(getValue(w, ["order", "表示順"])) || 9999
+    visible: value(w,["公開","visible","公開設定"]),
+    order: Number(value(w,["表示順","order","sort"])) || 9999,
+    category: value(w,["カテゴリー","category"]),
+    nameJa: value(w,["ワイン名","name","wineName"]),
+    nameEn: value(w,["Wine Name (EN)","nameEn","wineNameEn"]),
+    producerJa: value(w,["生産者","producer"]),
+    producerEn: value(w,["Producer (EN)","producerEn"]),
+    regionJa: value(w,["産地・国","region","origin"]),
+    regionEn: value(w,["Region / Country (EN)","regionEn"]),
+    vintage: value(w,["ヴィンテージ","vintage"]),
+    grapeJa: value(w,["品種","grape"]),
+    grapeEn: value(w,["Grape Varieties (EN)","grapeEn"]),
+    glass: value(w,["グラス価格","glassPrice","glass"]),
+    bottle: value(w,["ボトル価格","bottlePrice","bottle"]),
+    notesJa: value(w,["香り・味わい","notes","tastingNotes"]),
+    notesEn: value(w,["Tasting Notes (EN)","notesEn","tastingNotesEn"]),
+    pairingJa: value(w,["料理ペアリング","pairing","foodPairing"]),
+    pairingEn: value(w,["Food Pairing (EN)","pairingEn","foodPairingEn"]),
+    photo: value(w,["写真URL","photoUrl","photo"])
   };
 }
-
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function yen(v) {
+  if (v === "" || v == null) return "";
+  const s = String(v);
+  return s.includes("¥") || s.includes("円") ? esc(s) : "¥" + esc(s);
+}
+function isPublic(w) {
+  const v = String(w.visible).trim().toLowerCase();
+  return w.visible === "" || w.visible === true || v === "true" || v === "yes" || v === "公開" || v === "on" || v === "1";
+}
+function labelFor(cat) {
+  if (cat === "ALL") return language === "ja" ? "すべて" : "ALL";
+  return language === "en" ? (CATEGORY_EN[cat] || cat) : cat;
+}
+function renderTabs() {
+  const tabs = CATEGORY_ORDER.filter(c => c === "ALL" || wines.some(w => w.category === c));
+  document.getElementById("tabs").innerHTML = tabs.map(c => '<button type="button" data-cat="' + esc(c) + '" class="' + (selected === c ? "active" : "") + '">' + esc(labelFor(c)) + '</button>').join("");
+  document.querySelectorAll("#tabs button").forEach(b => b.addEventListener("click", () => {
+    selected = b.dataset.cat;
+    render();
+    document.getElementById("cards").scrollTo({left:0,behavior:"smooth"});
+  }));
+}
+function renderCards() {
+  const list = wines.filter(w => isPublic(w) && (selected === "ALL" || w.category === selected)).sort((a,b) => a.order - b.order);
+  const cards = document.getElementById("cards");
+  if (!list.length) {
+    cards.innerHTML = '<div class="empty">' + (language === "ja" ? "公開中のワインはまだありません。" : "No wines are currently available.") + '</div>';
+    document.getElementById("count").textContent = "— 0 WINES —";
+    return;
+  }
+  cards.innerHTML = list.map(w => {
+    const name = language === "en" ? (w.nameEn || w.nameJa) : w.nameJa;
+    const producer = language === "en" ? (w.producerEn || w.producerJa) : w.producerJa;
+    const region = language === "en" ? (w.regionEn || w.regionJa) : w.regionJa;
+    const grape = language === "en" ? (w.grapeEn || w.grapeJa) : w.grapeJa;
+    const notes = language === "en" ? (w.notesEn || w.notesJa) : w.notesJa;
+    const pairing = language === "en" ? (w.pairingEn || w.pairingJa) : w.pairingJa;
+    const photo = w.photo ? '<img src="' + esc(w.photo) + '" alt="' + esc(name) + '" loading="lazy">' : '<span>KAMUY WINE</span>';
+    const prices = (w.glass || w.bottle) ? '<div class="price">' +
+      (w.glass ? '<div><span class="detail-label">' + (language === "ja" ? "グラス" : "GLASS") + '</span> ' + yen(w.glass) + '</div>' : '') +
+      (w.bottle ? '<div><span class="detail-label">' + (language === "ja" ? "ボトル" : "BOTTLE") + '</span> ' + yen(w.bottle) + '</div>' : '') +
+      '</div>' : '';
+    return '<article class="winecard"><div class="photo">' + photo + '</div><div class="cardbody">' +
+      '<div class="tag">' + esc(labelFor(w.category)) + (region ? ' / ' + esc(region) : '') + '</div>' +
+      '<div class="wineName">' + esc(name || "WINE") + '</div>' +
+      (producer ? '<div class="jp">' + esc(producer) + '</div>' : '') +
+      '<div class="jp">' + esc([w.vintage,grape].filter(Boolean).join(" · ")) + '</div>' +
+      prices +
+      (notes ? '<div class="detail"><div class="detail-label">' + (language === "ja" ? "香り・味わい" : "TASTING NOTES") + '</div>' + esc(notes) + '</div>' : '') +
+      (pairing ? '<div class="meta"><b>' + (language === "ja" ? "料理ペアリング" : "FOOD PAIRING") + '</b><br>' + esc(pairing) + '</div>' : '') +
+      '</div></article>';
+  }).join("");
+  document.getElementById("count").textContent = "— " + list.length + (language === "ja" ? " WINES —　左右にスワイプ" : " WINES —　SWIPE TO EXPLORE");
+}
+function render() {
+  renderTabs();
+  renderCards();
+  document.getElementById("sectionTitle").textContent = language === "ja" ? (selected === "ALL" ? "今週のワイン" : selected) : (selected === "ALL" ? "WINE SELECTION" : labelFor(selected));
+  document.getElementById("instruction").textContent = language === "ja" ? "気になるワインを左右にスワイプしてご覧ください。" : "Swipe left or right to explore the wine selection.";
+}
+function setLanguage(lang) {
+  language = lang;
+  document.getElementById("jaBtn").classList.toggle("active",lang === "ja");
+  document.getElementById("enBtn").classList.toggle("active",lang === "en");
+  render();
+}
+document.getElementById("jaBtn").addEventListener("click",() => setLanguage("ja"));
+document.getElementById("enBtn").addEventListener("click",() => setLanguage("en"));
+function showError() {
+  document.getElementById("cards").innerHTML = '<div class="empty">ワインリストを読み込めませんでした。時間をおいて再度お試しください。</div>';
+  document.getElementById("count").textContent = "";
+}
 function loadWines() {
   const callbackName = "kamuyWineCallback";
   window[callbackName] = function(response) {
     try {
-      let list = Array.isArray(response)
-        ? response
-        : response.wines || response.data || response.records || [];
-
-      if (!Array.isArray(list)) list = [];
-
-      wines = list.map(normalizeWine);
-      renderWines();
-
-      document.getElementById("status").textContent =
-        wines.length ? "" : "現在公開中のワインはありません。";
-    } catch (error) {
-      showError();
-    }
+      const list = Array.isArray(response) ? response : (response.wines || response.data || response.records || []);
+      wines = (Array.isArray(list) ? list : []).map(normalize);
+      render();
+    } catch (e) { showError(); }
     delete window[callbackName];
   };
-
   const script = document.createElement("script");
   script.src = API_URL + "?callback=" + callbackName;
   script.onerror = showError;
   document.body.appendChild(script);
 }
-
-function showError() {
-  document.getElementById("status").textContent =
-    "ワインリストを読み込めませんでした。時間をおいて再度お試しください。";
-}
-
-function setLanguage(lang) {
-  currentLanguage = lang;
-  document.getElementById("jaBtn").classList.toggle("active", lang === "ja");
-  document.getElementById("enBtn").classList.toggle("active", lang === "en");
-  renderWines();
-}
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
-}
-
-function yen(value) {
-  if (value === "" || value === null || value === undefined) return "—";
-  const str = String(value);
-  return str.includes("¥") ? escapeHTML(str) : "¥" + escapeHTML(str);
-}
-
-function renderWines() {
-  const root = document.getElementById("wineList");
-  root.innerHTML = "";
-
-  if (!wines.length) {
-    root.innerHTML = '<div class="empty">ワイン情報はまだありません。</div>';
-    return;
-  }
-
-  const categories = [...new Set(wines.map(w => w.category || "Other"))];
-
-  categories.forEach(category => {
-    const items = wines
-      .filter(w => (w.category || "Other") === category)
-      .sort((a, b) => a.order - b.order);
-
-    const section = document.createElement("section");
-    section.className = "category";
-
-    const heading = document.createElement("div");
-    heading.className = "category-heading";
-    heading.innerHTML = `
-      <h2>${escapeHTML(category)}</h2>
-      <span>WINE SELECTION</span>
-    `;
-
-    const track = document.createElement("div");
-    track.className = "wine-track";
-
-    items.forEach((wine, index) => {
-      const name = currentLanguage === "en"
-        ? (wine.nameEn || wine.nameJa)
-        : wine.nameJa;
-      const producer = currentLanguage === "en"
-        ? (wine.producerEn || wine.producerJa)
-        : wine.producerJa;
-      const region = currentLanguage === "en"
-        ? (wine.regionEn || wine.regionJa)
-        : wine.regionJa;
-      const grape = currentLanguage === "en"
-        ? (wine.grapeEn || wine.grapeJa)
-        : wine.grapeJa;
-      const notes = currentLanguage === "en"
-        ? (wine.notesEn || wine.notesJa)
-        : wine.notesJa;
-      const pairing = currentLanguage === "en"
-        ? (wine.pairingEn || wine.pairingJa)
-        : wine.pairingJa;
-
-      const card = document.createElement("article");
-      card.className = "wine-card";
-
-      const photo = wine.photo
-        ? `<img src="${escapeHTML(wine.photo)}" alt="${escapeHTML(name)}" loading="lazy">`
-        : "KAMUY WINE";
-
-      card.innerHTML = `
-        <div class="wine-photo">${photo}</div>
-        <div class="wine-info">
-          <h3 class="wine-name">${escapeHTML(name || "Wine")}</h3>
-          <div class="wine-producer">${escapeHTML(producer)}</div>
-          <div class="wine-origin">
-            ${escapeHTML(region)}
-            ${wine.vintage ? " / " + escapeHTML(wine.vintage) : ""}
-            ${grape ? "<br>" + escapeHTML(grape) : ""}
-          </div>
-          <div class="prices">
-            <div>
-              <span class="price-label">${currentLanguage === "ja" ? "グラス" : "GLASS"}</span>
-              <span class="price-value">${yen(wine.glass)}</span>
-            </div>
-            <div>
-              <span class="price-label">${currentLanguage === "ja" ? "ボトル" : "BOTTLE"}</span>
-              <span class="price-value">${yen(wine.bottle)}</span>
-            </div>
-          </div>
-          <button class="details-button" type="button">
-            ${currentLanguage === "ja" ? "詳細を見る ＋" : "MORE DETAILS ＋"}
-          </button>
-          <div class="details">
-            ${notes ? `
-              <div class="detail-label">${currentLanguage === "ja" ? "香り・味わい" : "TASTING NOTES"}</div>
-              <div>${escapeHTML(notes)}</div>` : ""}
-            ${pairing ? `
-              <div class="detail-label">${currentLanguage === "ja" ? "料理ペアリング" : "FOOD PAIRING"}</div>
-              <div>${escapeHTML(pairing)}</div>` : ""}
-          </div>
-        </div>
-      `;
-
-      const button = card.querySelector(".details-button");
-      const details = card.querySelector(".details");
-      button.addEventListener("click", () => {
-        details.classList.toggle("open");
-        button.textContent = details.classList.contains("open")
-          ? (currentLanguage === "ja" ? "閉じる −" : "CLOSE −")
-          : (currentLanguage === "ja" ? "詳細を見る ＋" : "MORE DETAILS ＋");
-      });
-
-      track.appendChild(card);
-    });
-
-    section.appendChild(heading);
-    section.appendChild(track);
-    root.appendChild(section);
-  });
-}
-
 loadWines();
 </script>
 </body>

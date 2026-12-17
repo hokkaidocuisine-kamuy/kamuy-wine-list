@@ -163,7 +163,9 @@ function showError() {
   document.getElementById("cards").innerHTML = '<div class="empty">ワインリストを読み込めませんでした。時間をおいて再度お試しください。</div>';
   document.getElementById("count").textContent = "";
 }
-// Show every category button immediately, even before the spreadsheet responds.\nrender();\nfunction loadWines() {
+// Show every category button immediately, even before the spreadsheet responds.
+render();
+function loadWines() {
   const callbackName = "kamuyWineCallback";
   window[callbackName] = function(response) {
     try {

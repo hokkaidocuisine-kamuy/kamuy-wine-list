@@ -16,9 +16,8 @@ header{padding:28px 20px 18px;text-align:center;background:var(--green);color:#f
 .language{display:flex;justify-content:center;gap:7px;padding:12px;background:var(--paper)}
 .language button{border:1px solid var(--line);border-radius:30px;padding:6px 13px;background:transparent;color:var(--green);font-size:11px}
 .language button.active{background:var(--green);color:white;border-color:var(--green)}
-nav{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;background:var(--paper);position:sticky;top:0;z-index:3;scrollbar-width:none}
-nav::-webkit-scrollbar{display:none}
-nav button{border:1px solid var(--line);border-radius:30px;padding:9px 15px;background:transparent;color:var(--green);white-space:nowrap;font-size:12px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;padding:16px 12px;background:var(--paper);position:sticky;top:0;z-index:3;border-bottom:1px solid var(--line)}
+nav button{border:1px solid var(--green);border-radius:30px;padding:11px 17px;background:#fff;color:var(--green);white-space:nowrap;font-size:13px;font-weight:600;min-height:40px}
 nav button.active{background:var(--green);color:white;border-color:var(--green)}
 main{max-width:760px;margin:auto;padding:20px 16px 60px}
 .sectionhead{text-align:center;margin:12px 0 18px}
@@ -46,7 +45,7 @@ footer{text-align:center;color:var(--muted);font:11px Georgia,serif;letter-spaci
 <body>
 <header><div class="eyebrow">HOKKAIDO CUISINE</div><div class="brand">KAMUY</div><div class="sub">WINE LIST</div><div class="eyebrow" style="margin-top:10px">WINE &amp; FOOD PAIRING</div></header>
 <div class="language"><button id="jaBtn" class="active" type="button">日本語</button><button id="enBtn" type="button">ENGLISH</button></div>
-<nav id="tabs" aria-label="Wine categories"></nav>
+<div style="text-align:center;background:var(--paper);padding:12px 10px 0;color:var(--muted);font-size:11px;letter-spacing:.12em">ワインの種類から選ぶ / SELECT A CATEGORY</div><nav id="tabs" aria-label="Wine categories"><button type="button" data-cat="ALL" class="active">すべて</button><button type="button" data-cat="赤ワイン">赤ワイン</button><button type="button" data-cat="白ワイン">白ワイン</button><button type="button" data-cat="オレンジワイン">オレンジワイン</button><button type="button" data-cat="ロゼワイン">ロゼワイン</button><button type="button" data-cat="スパークリングワイン">スパークリングワイン</button><button type="button" data-cat="デザートワイン">デザートワイン</button></nav>
 <main>
 <section id="public">
  <div class="sectionhead"><small>THIS WEEK'S SELECTION</small><h1 id="sectionTitle">今週のワイン</h1><div class="small" id="instruction">気になるワインを左右にスワイプしてご覧ください。</div></div>

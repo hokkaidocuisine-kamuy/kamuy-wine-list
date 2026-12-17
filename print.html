@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAMUY WINE LIST | PRINT</title>
+<style>
+:root{--green:#34483b;--deep:#25372d;--cream:#eee9de;--paper:#fbfaf6;--muted:#77796f;--line:#d8d2c5}
+*{box-sizing:border-box}
+body{margin:0;background:#e9e6df;color:var(--deep);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}
+.toolbar{position:sticky;top:0;z-index:5;background:#fff;padding:12px 16px;display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap;box-shadow:0 2px 10px #0001}
+button,select{font:inherit;border:1px solid #c9c2b4;border-radius:30px;background:#fff;color:var(--green);padding:9px 15px;cursor:pointer}
+button.active{background:var(--green);color:#fff;border-color:var(--green)}
+#status{font-size:12px;color:var(--muted);text-align:center;padding:10px}
+#pages{padding:10px 0 35px}
+.page{width:210mm;min-height:297mm;margin:0 auto 16px;padding:13mm 14mm 12mm;background:var(--paper);box-shadow:0 2px 15px #0001;display:flex;flex-direction:column}
+.pagehead{text-align:center;border-bottom:1px solid var(--line);padding:0 0 5mm;margin-bottom:5mm}
+.eyebrow{font-size:8pt;letter-spacing:.25em;color:var(--muted)}
+.brand{font:26pt Georgia,serif;letter-spacing:.16em;color:var(--green);margin:2mm 0 0}
+.subtitle{font:11pt Georgia,serif;letter-spacing:.22em;color:var(--green)}
+.selection{font:8pt Georgia,serif;letter-spacing:.18em;color:var(--muted);margin-top:2mm}
+.wines{display:flex;flex-direction:column;gap:4mm;flex:1}
+.wine{height:82mm;display:flex;gap:6mm;padding:4mm 0;border-bottom:1px solid var(--line);break-inside:avoid;overflow:hidden}
+.wine:last-child{border-bottom:0}
+.photo{width:36mm;height:72mm;flex:0 0 36mm;background:#e7e2d8;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#8b887f;font:9pt Georgia,serif}
+.photo img{width:100%;height:100%;object-fit:contain}
+.info{min-width:0;flex:1;display:flex;flex-direction:column}
+.tag{font:8pt Georgia,serif;letter-spacing:.13em;color:#78816f;text-transform:uppercase}
+.name{font:19pt Georgia,"Yu Mincho",serif;line-height:1.2;margin:1.5mm 0;color:var(--deep)}
+.producer{font-size:9pt;color:var(--muted);margin-bottom:1.5mm}
+.meta{font-size:8.5pt;line-height:1.5;color:#62685e}
+.prices{display:flex;gap:8mm;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:2mm 0;margin:2.5mm 0;font-size:9pt}
+.price-label{font-size:7pt;letter-spacing:.1em;color:var(--muted);margin-right:1mm}
+.detail{font-size:8.5pt;line-height:1.45;margin-top:1.8mm;white-space:pre-wrap}
+.detail-label{font:7pt Georgia,serif;letter-spacing:.12em;color:#78816f;margin-bottom:.5mm}
+.pairing{font-size:8pt;line-height:1.4;color:#62685e;margin-top:1.8mm}
+.pagefoot{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:3mm;margin-top:3mm;font:7pt Georgia,serif;letter-spacing:.12em;color:var(--muted)}
+.empty{text-align:center;padding:30mm 0;color:var(--muted)}
+@media screen and (max-width:800px){.page{width:100%;min-height:0;padding:22px 18px;margin-bottom:12px}.wine{height:auto;min-height:260px}.photo{width:31%;height:240px;flex-basis:31%}.name{font-size:20px}.detail{font-size:12px}}
+@page{size:A4 portrait;margin:0}
+@media print{
+ body{background:#fff}
+ .toolbar,#status{display:none!important}
+ #pages{padding:0}
+ .page{width:210mm;height:297mm;min-height:297mm;margin:0;box-shadow:none;padding:13mm 14mm 12mm;break-after:page;page-break-after:always}
+ .page:last-child{break-after:auto;page-break-after:auto}
+}
+</style>
+</head>
+<body>
+<div class="toolbar">
+<button id="jaBtn" class="active" type="button">日本語</button>
+<button id="enBtn" type="button">ENGLISH</button>
+<select id="category"><option value="ALL">すべてのワイン</option><option>赤ワイン</option><option>白ワイン</option><option>オレンジワイン</option><option>ロゼワイン</option><option>スパークリングワイン</option><option>デザートワイン</option></select>
+<button id="printBtn" class="active" type="button">印刷する / PDF保存</button>
+</div>
+<div id="status">ワインリストを読み込んでいます…</div>
+<div id="pages"></div>
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbxMdsJrXoz2l9Vvw4rlYdHigPgDghGZeI_90s7mxz_i6vQ4kUb32zKRKTq-HMuIfbHZyA/exec";
+let wines=[],language="ja",selected="ALL";
+function value(o,keys){for(const k of keys)if(o&&o[k]!==undefined&&o[k]!==null&&o[k]!=="")return o[k];return ""}
+function normalize(w){return{
+ visible:value(w,["公開","visible","公開設定"]),order:Number(value(w,["表示順","order","sort"]))||9999,
+ category:String(value(w,["カテゴリー","category"])).trim(),nameJa:value(w,["ワイン名","name","wineName"]),nameEn:value(w,["Wine Name (EN)","nameEn","wineNameEn"]),
+ producerJa:value(w,["生産者","producer"]),producerEn:value(w,["Producer (EN)","producerEn"]),regionJa:value(w,["産地・国","region","origin"]),regionEn:value(w,["Region / Country (EN)","regionEn"]),
+ vintage:value(w,["ヴィンテージ","vintage"]),grapeJa:value(w,["品種","grape"]),grapeEn:value(w,["Grape Varieties (EN)","grapeEn"]),
+ glass:value(w,["グラス価格","glassPrice","glass"]),bottle:value(w,["ボトル価格","bottlePrice","bottle"]),
+ notesJa:value(w,["香り・味わい","notes","tastingNotes"]),notesEn:value(w,["Tasting Notes (EN)","notesEn","tastingNotesEn"]),
+ pairingJa:value(w,["料理ペアリング","pairing","foodPairing"]),pairingEn:value(w,["Food Pairing (EN)","pairingEn","foodPairingEn"]),
+ photo:value(w,["写真URL","photoUrl","photo"])
+}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function yen(v){if(v===""||v==null)return"";const s=String(v);return s.includes("¥")||s.includes("円")?esc(s):"¥"+esc(s)}
+function isPublic(w){const v=String(w.visible).trim().toLowerCase();return w.visible===""||w.visible===true||v==="true"||v==="yes"||v==="公開"||v==="on"||v==="1"}
+function render(){
+ const list=wines.filter(w=>isPublic(w)&&(selected==="ALL"||w.category===selected)).sort((a,b)=>a.order-b.order);
+ const pages=document.getElementById("pages");
+ if(!list.length){pages.innerHTML='<div class="page"><div class="empty">公開中のワインはまだありません。</div></div>';document.getElementById("status").textContent="表示できるワインがありません";return}
+ const groups=[];for(let i=0;i<list.length;i+=3)groups.push(list.slice(i,i+3));
+ pages.innerHTML=groups.map((group,pi)=>'<section class="page"><header class="pagehead"><div class="eyebrow">HOKKAIDO CUISINE</div><div class="brand">KAMUY</div><div class="subtitle">WINE LIST</div><div class="selection">'+(language==="ja"?"WINE & FOOD PAIRING":"WINE & FOOD PAIRING")+'</div></header><div class="wines">'+group.map(w=>{
+ const name=(language==="en"?(w.nameEn||w.nameJa):w.nameJa)||"WINE",producer=language==="en"?(w.producerEn||w.producerJa):w.producerJa,region=language==="en"?(w.regionEn||w.regionJa):w.regionJa,grape=language==="en"?(w.grapeEn||w.grapeJa):w.grapeJa,notes=language==="en"?(w.notesEn||w.notesJa):w.notesJa,pairing=language==="en"?(w.pairingEn||w.pairingJa):w.pairingJa;
+ return '<article class="wine"><div class="photo">'+(w.photo?'<img src="'+esc(w.photo)+'" alt="'+esc(name)+'">':'KAMUY WINE')+'</div><div class="info"><div class="tag">'+esc(language==="en"?w.category:w.category)+' '+(region?' / '+esc(region):'')+'</div><div class="name">'+esc(name)+'</div>'+(producer?'<div class="producer">'+esc(producer)+'</div>':'')+'<div class="meta">'+esc([w.vintage,grape].filter(Boolean).join(" · "))+'</div>'+((w.glass||w.bottle)?'<div class="prices">'+(w.glass?'<div><span class="price-label">'+(language==="ja"?"グラス":"GLASS")+'</span>'+yen(w.glass)+'</div>':'')+(w.bottle?'<div><span class="price-label">'+(language==="ja"?"ボトル":"BOTTLE")+'</span>'+yen(w.bottle)+'</div>':'')+'</div>':'')+(notes?'<div class="detail"><div class="detail-label">'+(language==="ja"?"香り・味わい":"TASTING NOTES")+'</div>'+esc(notes)+'</div>':'')+(pairing?'<div class="pairing"><b>'+(language==="ja"?"料理ペアリング":"FOOD PAIRING")+'</b>　'+esc(pairing)+'</div>':'')+'</div></article>'
+ }).join("")+'</div><footer class="pagefoot"><span>HOKKAIDO CUISINE KAMUY</span><span>WINE LIST · '+String(pi+1).padStart(2,"0")+'</span></footer></section>').join("");
+ document.getElementById("status").textContent=list.length+" wines · "+groups.length+"ページ（1ページ最大3本）";
+}
+function setLanguage(lang){language=lang;document.getElementById("jaBtn").classList.toggle("active",lang==="ja");document.getElementById("enBtn").classList.toggle("active",lang==="en");render()}
+document.getElementById("jaBtn").onclick=()=>setLanguage("ja");document.getElementById("enBtn").onclick=()=>setLanguage("en");
+document.getElementById("category").onchange=e=>{selected=e.target.value;render()};
+document.getElementById("printBtn").onclick=()=>window.print();
+window.kamuyPrintCallback=function(response){try{const data=Array.isArray(response)?response:(response.wines||response.data||response.records||[]);wines=(Array.isArray(data)?data:[]).map(normalize);render()}catch(e){document.getElementById("status").textContent="読み込みに失敗しました。ページを再読み込みしてください。"}};
+const script=document.createElement("script");script.src=API_URL+"?callback=kamuyPrintCallback";script.onerror=()=>document.getElementById("status").textContent="ワインリストを読み込めませんでした。時間をおいて再度お試しください。";document.body.appendChild(script);
+</script>
+</body>
+</html>

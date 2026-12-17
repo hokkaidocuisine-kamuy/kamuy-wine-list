@@ -69,7 +69,7 @@ function normalize(w) {
   return {
     visible: value(w,["公開","visible","公開設定"]),
     order: Number(value(w,["表示順","order","sort"])) || 9999,
-    category: value(w,["カテゴリー","category"]),
+    category: String(value(w,["カテゴリー","category"])).trim(),
     nameJa: value(w,["ワイン名","name","wineName"]),
     nameEn: value(w,["Wine Name (EN)","nameEn","wineNameEn"]),
     producerJa: value(w,["生産者","producer"]),
@@ -105,7 +105,7 @@ function labelFor(cat) {
   return language === "en" ? (CATEGORY_EN[cat] || cat) : cat;
 }
 function renderTabs() {
-  const tabs = CATEGORY_ORDER.filter(c => c === "ALL" || wines.some(w => w.category === c));
+  const tabs = CATEGORY_ORDER;
   document.getElementById("tabs").innerHTML = tabs.map(c => '<button type="button" data-cat="' + esc(c) + '" class="' + (selected === c ? "active" : "") + '">' + esc(labelFor(c)) + '</button>').join("");
   document.querySelectorAll("#tabs button").forEach(b => b.addEventListener("click", () => {
     selected = b.dataset.cat;
@@ -163,7 +163,7 @@ function showError() {
   document.getElementById("cards").innerHTML = '<div class="empty">ワインリストを読み込めませんでした。時間をおいて再度お試しください。</div>';
   document.getElementById("count").textContent = "";
 }
-function loadWines() {
+// Show every category button immediately, even before the spreadsheet responds.\nrender();\nfunction loadWines() {
   const callbackName = "kamuyWineCallback";
   window[callbackName] = function(response) {
     try {

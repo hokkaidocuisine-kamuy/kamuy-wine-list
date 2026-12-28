@@ -31,6 +31,8 @@
     .type-group:first-child .type-heading { margin-top: 0; }
     .wine-name { font-size: 17px; line-height: 1.5; margin-bottom: 9px; overflow-wrap: anywhere; }
     .wine-detail { color: #777; font-size: 12px; line-height: 1.8; }
+    .wine-prices { display: flex; flex-wrap: wrap; gap: 7px 14px; margin-top: 10px; color: #333; font-size: 12px; line-height: 1.6; }
+    .wine-price { white-space: nowrap; }
     #message { text-align: center; color: #888; padding: 45px 10px; font-size: 14px; }
     footer { text-align: center; padding: 25px; background: #222; color: #aaa; font-size: 10px; letter-spacing: 3px; }
     @media (max-width: 480px) {
@@ -193,6 +195,30 @@
         const region = language === 'ja' ? (w.region || '') : (w.regionEn || w.region || '');
         detail.textContent = [vintage, region].filter(Boolean).join(' / ');
         info.appendChild(detail);
+
+        const glassPrice = Number(w.glassPrice || 0);
+        const bottlePrice = Number(w.bottlePrice || 0);
+        if (glassPrice || bottlePrice) {
+          const prices = document.createElement('div');
+          prices.className = 'wine-prices';
+          if (glassPrice) {
+            const glass = document.createElement('span');
+            glass.className = 'wine-price';
+            glass.textContent = (language === 'ja' ? 'グラス ' : 'GLASS ') +
+              '¥' + glassPrice.toLocaleString('ja-JP') +
+              (language === 'ja' ? '（税込）' : ' (tax incl.)');
+            prices.appendChild(glass);
+          }
+          if (bottlePrice) {
+            const bottle = document.createElement('span');
+            bottle.className = 'wine-price';
+            bottle.textContent = (language === 'ja' ? 'ボトル ' : 'BOTTLE ') +
+              '¥' + bottlePrice.toLocaleString('ja-JP') +
+              (language === 'ja' ? '（税込）' : ' (tax incl.)');
+            prices.appendChild(bottle);
+          }
+          info.appendChild(prices);
+        }
         card.appendChild(info);
         return card;
       }

@@ -9,7 +9,7 @@
     * { box-sizing: border-box; }
     body { margin: 0; background: #f5f3ef; color: #252525; font-family: Arial, sans-serif; }
     header { text-align: center; padding: 38px 16px 28px; background: #222; color: #fff; }
-    header h1 { font-size: 20px; letter-spacing: 4px; margin: 0 0 10px; }
+    .brand-logo { display: block; width: min(320px, 82vw); height: auto; margin: 0 auto 14px; background: #fff; padding: 7px 10px; border-radius: 2px; }
     header p { font-size: 10px; letter-spacing: 5px; color: #ccc; margin: 0; }
     .language { margin-top: 22px; display: flex; justify-content: center; gap: 8px; }
     .language button { background: transparent; color: #ccc; border: 1px solid #777; padding: 7px 17px; border-radius: 20px; cursor: pointer; }
@@ -32,6 +32,7 @@
     footer { text-align: center; padding: 25px; background: #222; color: #aaa; font-size: 10px; letter-spacing: 3px; }
     @media (max-width: 480px) {
       header { padding-top: 30px; }
+      .brand-logo { width: min(280px, 86vw); }
       .wine-card { gap: 13px; padding: 12px; }
       .wine-photo { width: 90px; height: 125px; }
       .wine-name { font-size: 15px; }
@@ -40,7 +41,7 @@
 </head>
 <body>
   <header>
-    <h1>HOKKAIDO CUISINE KAMUY</h1>
+    <img class="brand-logo" src="data:image/webp;base64,BASE64_LOGO" alt="HOKKAIDO CUISINE KAMUY 公式ロゴ">
     <p>WINE LIST</p>
     <div class="language">
       <button id="jaButton" class="active" onclick="setLanguage('ja')">日本語</button>

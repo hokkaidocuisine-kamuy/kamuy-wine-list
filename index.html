@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -59,8 +60,8 @@
   </main>
   <footer>HOKKAIDO CUISINE KAMUY</footer>
   <script>
-    // Apps Script deployment URL. Data is loaded fresh whenever this page opens.
     const API_URL = 'https://script.google.com/macros/s/AKfycbwC-jloNvH4X-ru7rBDpWvpBqfiYLxpwXXMxawtyx1GHpZ67K0d5ZUAUVCRRTAq5G_0/exec';
+
     const categoryList = [
       { ja: 'すべて', en: 'ALL WINE' },
       { ja: '本日のおすすめワイン', en: "TODAY'S RECOMMENDATION" },
@@ -70,6 +71,7 @@
       { ja: '4週目ワイン', en: 'WEEK 4' },
       { ja: 'ボトルワイン', en: 'BOTTLE WINE' }
     ];
+
     let wines = [];
     let currentCategory = 'すべて';
     let language = 'ja';
@@ -77,22 +79,30 @@
     function loadWines() {
       const old = document.getElementById('wineDataScript');
       if (old) old.remove();
+
       const script = document.createElement('script');
       script.id = 'wineDataScript';
       script.src = API_URL + '?callback=kamuyWineCallback&cacheBust=' + Date.now();
+
       script.onerror = function() {
-        document.getElementById('message').textContent = 'ワインを読み込めませんでした。時間をおいて再度お試しください。';
+        document.getElementById('message').textContent =
+          'ワインを読み込めませんでした。時間をおいて再度お試しください。';
       };
+
       document.body.appendChild(script);
     }
 
-    // JSONP callback called by the Apps Script endpoint.
     function kamuyWineCallback(data) {
       if (!Array.isArray(data)) {
-        document.getElementById('message').textContent = 'ワイン情報の形式を確認できませんでした。';
+        document.getElementById('message').textContent =
+          'ワイン情報の形式を確認できませんでした。';
         return;
       }
-      wines = data.filter(w => w.public === true || String(w.public).toUpperCase() === 'TRUE');
+
+      wines = data.filter(w =>
+        w.public === true || String(w.public).toUpperCase() === 'TRUE'
+      );
+
       renderCategories();
       renderWines();
     }
@@ -100,15 +110,21 @@
     function renderCategories() {
       const nav = document.getElementById('categories');
       nav.innerHTML = '';
+
       categoryList.forEach(function(category) {
         const button = document.createElement('button');
         button.textContent = language === 'ja' ? category.ja : category.en;
-        if (currentCategory === category.ja) button.classList.add('active');
+
+        if (currentCategory === category.ja) {
+          button.classList.add('active');
+        }
+
         button.onclick = function() {
           currentCategory = category.ja;
           renderCategories();
           renderWines();
         };
+
         nav.appendChild(button);
       });
     }
@@ -116,13 +132,19 @@
     function renderWines() {
       const list = document.getElementById('wineList');
       list.innerHTML = '';
-      const normalize = value => String(value || '').normalize('NFKC').replace(/\\s/g, '');
+
+      const normalize = value =>
+        String(value || '').normalize('NFKC').replace(/\s/g, '');
+
       const filtered = currentCategory === 'すべて'
         ? wines.slice()
         : wines.filter(w => normalize(w.category) === normalize(currentCategory));
+
       const title = categoryList.find(c => c.ja === currentCategory);
+
       document.getElementById('sectionTitle').textContent =
         language === 'ja' ? title.ja : title.en;
+
       if (!filtered.length) {
         const message = document.createElement('div');
         message.id = 'message';
@@ -133,7 +155,15 @@
         return;
       }
 
-      const typeOrder = ['赤ワイン', '白ワイン', 'オレンジワイン', 'ロゼワイン', 'スパークリングワイン', 'デザートワイン'];
+      const typeOrder = [
+        '赤ワイン',
+        '白ワイン',
+        'オレンジワイン',
+        'ロゼワイン',
+        'スパークリングワイン',
+        'デザートワイン'
+      ];
+
       const typeLabelEn = {
         '赤ワイン': 'RED WINE',
         '白ワイン': 'WHITE WINE',
@@ -142,6 +172,7 @@
         'スパークリングワイン': 'SPARKLING WINE',
         'デザートワイン': 'DESSERT WINE'
       };
+
       const categoryLabelEn = {
         '本日のおすすめワイン': "TODAY'S RECOMMENDATION",
         '1週目ワイン': 'WEEK 1',
@@ -154,12 +185,16 @@
       function createWineCard(w) {
         const card = document.createElement('article');
         card.className = 'wine-card';
+
         const photo = document.createElement('div');
         photo.className = 'wine-photo';
+
         if (w.photoUrl) {
           const img = document.createElement('img');
           img.src = w.photoUrl;
-          img.alt = language === 'ja' ? (w.name || 'Wine') : (w.nameEn || w.name || 'Wine');
+          img.alt = language === 'ja'
+            ? (w.name || 'Wine')
+            : (w.nameEn || w.name || 'Wine');
           photo.appendChild(img);
         } else {
           const placeholder = document.createElement('span');
@@ -167,114 +202,196 @@
           placeholder.textContent = 'WINE';
           photo.appendChild(placeholder);
         }
+
         card.appendChild(photo);
+
         const info = document.createElement('div');
         info.className = 'wine-info';
+
         const type = document.createElement('div');
         type.className = 'wine-type';
-        type.textContent = language === 'ja' ? (w.type || '') : (w.typeEn || w.type || '');
+        type.textContent = language === 'ja'
+          ? (w.type || '')
+          : (w.typeEn || w.type || '');
         info.appendChild(type);
 
         if (currentCategory === 'すべて' && w.category) {
           const category = document.createElement('div');
           category.className = 'wine-category';
-          const categoryName = String(w.category).normalize('NFKC').replace(/\\s/g, '');
+
+          const categoryName = String(w.category)
+            .normalize('NFKC')
+            .replace(/\s/g, '');
+
           category.textContent = language === 'ja'
             ? categoryName
             : (categoryLabelEn[categoryName] || w.category);
+
           info.appendChild(category);
         }
 
         const name = document.createElement('div');
         name.className = 'wine-name';
-        name.textContent = language === 'ja' ? (w.name || '') : (w.nameEn || w.name || '');
+        name.textContent = language === 'ja'
+          ? (w.name || '')
+          : (w.nameEn || w.name || '');
         info.appendChild(name);
+
         const detail = document.createElement('div');
         detail.className = 'wine-detail';
-        const vintage = language === 'ja' ? (w.vintage || '') : (w.vintageEn || w.vintage || '');
-        const region = language === 'ja' ? (w.region || '') : (w.regionEn || w.region || '');
-        detail.textContent = [vintage, region].filter(Boolean).join(' / ');
+
+        const vintage = language === 'ja'
+          ? (w.vintage || '')
+          : (w.vintageEn || w.vintage || '');
+
+        const region = language === 'ja'
+          ? (w.region || '')
+          : (w.regionEn || w.region || '');
+
+        // ヴィンテージに日本語・英語のラベルを付ける
+        const vintageLabel = vintage
+          ? (language === 'ja'
+              ? 'ヴィンテージ：' + vintage
+              : 'Vintage: ' + vintage)
+          : '';
+
+        detail.textContent = [vintageLabel, region]
+          .filter(Boolean)
+          .join(' / ');
+
         info.appendChild(detail);
 
         const glassPrice = Number(w.glassPrice || 0);
         const bottlePrice = Number(w.bottlePrice || 0);
+
         if (glassPrice || bottlePrice) {
           const prices = document.createElement('div');
           prices.className = 'wine-prices';
+
           if (glassPrice) {
             const glass = document.createElement('span');
             glass.className = 'wine-price';
-            glass.textContent = (language === 'ja' ? 'グラス ' : 'GLASS ') +
+            glass.textContent =
+              (language === 'ja' ? 'グラス ' : 'GLASS ') +
               '¥' + glassPrice.toLocaleString('ja-JP') +
               (language === 'ja' ? '（税込）' : ' (tax incl.)');
             prices.appendChild(glass);
           }
+
           if (bottlePrice) {
             const bottle = document.createElement('span');
             bottle.className = 'wine-price';
-            bottle.textContent = (language === 'ja' ? 'ボトル ' : 'BOTTLE ') +
+            bottle.textContent =
+              (language === 'ja' ? 'ボトル ' : 'BOTTLE ') +
               '¥' + bottlePrice.toLocaleString('ja-JP') +
               (language === 'ja' ? '（税込）' : ' (tax incl.)');
             prices.appendChild(bottle);
           }
+
           info.appendChild(prices);
         }
+
         card.appendChild(info);
         return card;
       }
 
       if (currentCategory === 'すべて') {
-        // 通常掲載ワインを種類ごとに表示し、ボトルワインは一番下にまとめる
-        const bottleWines = filtered.filter(w => normalize(w.category) === normalize('ボトルワイン'));
-        const regularWines = filtered.filter(w => normalize(w.category) !== normalize('ボトルワイン'));
-        const sortedTypes = typeOrder.concat(
-          [...new Set(regularWines.map(w => String(w.type || '').trim()).filter(Boolean))]
-            .filter(type => !typeOrder.includes(type))
+        const bottleWines = filtered.filter(
+          w => normalize(w.category) === normalize('ボトルワイン')
         );
+
+        const regularWines = filtered.filter(
+          w => normalize(w.category) !== normalize('ボトルワイン')
+        );
+
+        const sortedTypes = typeOrder.concat(
+          [...new Set(
+            regularWines
+              .map(w => String(w.type || '').trim())
+              .filter(Boolean)
+          )].filter(type => !typeOrder.includes(type))
+        );
+
         sortedTypes.forEach(function(typeName) {
-          const groupWines = regularWines.filter(w => String(w.type || '').trim() === typeName);
+          const groupWines = regularWines.filter(
+            w => String(w.type || '').trim() === typeName
+          );
+
           if (!groupWines.length) return;
+
           const group = document.createElement('section');
           group.className = 'type-group';
+
           const heading = document.createElement('h3');
           heading.className = 'type-heading';
           heading.textContent = language === 'ja'
             ? typeName
             : (groupWines[0].typeEn || typeLabelEn[typeName] || typeName);
+
           group.appendChild(heading);
-          groupWines.forEach(w => group.appendChild(createWineCard(w)));
+
+          groupWines.forEach(w =>
+            group.appendChild(createWineCard(w))
+          );
+
           list.appendChild(group);
         });
-        const untyped = regularWines.filter(w => !String(w.type || '').trim());
+
+        const untyped = regularWines.filter(
+          w => !String(w.type || '').trim()
+        );
+
         if (untyped.length) {
           const group = document.createElement('section');
           group.className = 'type-group';
+
           const heading = document.createElement('h3');
           heading.className = 'type-heading';
           heading.textContent = language === 'ja' ? 'その他' : 'OTHER';
+
           group.appendChild(heading);
-          untyped.forEach(w => group.appendChild(createWineCard(w)));
+
+          untyped.forEach(w =>
+            group.appendChild(createWineCard(w))
+          );
+
           list.appendChild(group);
         }
+
         if (bottleWines.length) {
           const group = document.createElement('section');
           group.className = 'type-group bottle-group';
+
           const heading = document.createElement('h3');
           heading.className = 'type-heading';
-          heading.textContent = language === 'ja' ? 'ボトル一覧' : 'BOTTLE LIST';
+          heading.textContent = language === 'ja'
+            ? 'ボトル一覧'
+            : 'BOTTLE LIST';
+
           group.appendChild(heading);
-          bottleWines.forEach(w => group.appendChild(createWineCard(w)));
+
+          bottleWines.forEach(w =>
+            group.appendChild(createWineCard(w))
+          );
+
           list.appendChild(group);
         }
       } else {
-        filtered.forEach(w => list.appendChild(createWineCard(w)));
+        filtered.forEach(w =>
+          list.appendChild(createWineCard(w))
+        );
       }
     }
 
     function setLanguage(value) {
       language = value;
-      document.getElementById('jaButton').classList.toggle('active', value === 'ja');
-      document.getElementById('enButton').classList.toggle('active', value === 'en');
+
+      document.getElementById('jaButton')
+        .classList.toggle('active', value === 'ja');
+
+      document.getElementById('enButton')
+        .classList.toggle('active', value === 'en');
+
       renderCategories();
       renderWines();
     }

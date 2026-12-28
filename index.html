@@ -235,7 +235,7 @@
           group.className = 'type-group bottle-group';
           const heading = document.createElement('h3');
           heading.className = 'type-heading';
-          heading.textContent = language === 'ja' ? 'ボトルワイン' : 'BOTTLE WINE';
+          heading.textContent = language === 'ja' ? 'ボトル一覧' : 'BOTTLE LIST';
           group.appendChild(heading);
           bottleWines.forEach(w => group.appendChild(createWineCard(w)));
           list.appendChild(group);

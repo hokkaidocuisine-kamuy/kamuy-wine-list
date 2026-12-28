@@ -26,6 +26,9 @@
     .no-photo { color: #aaa; font-size: 13px; letter-spacing: 3px; }
     .wine-info { flex: 1; min-width: 0; }
     .wine-type { font-size: 11px; color: #888; letter-spacing: 2px; margin-bottom: 8px; }
+    .wine-category { display: inline-block; margin: 0 0 8px; padding: 4px 9px; border: 1px solid #d8d3ca; border-radius: 12px; color: #777; font-size: 10px; letter-spacing: 1px; }
+    .type-heading { font-size: 15px; letter-spacing: 2px; margin: 25px 0 12px; padding-bottom: 8px; border-bottom: 1px solid #d8d3ca; color: #333; }
+    .type-group:first-child .type-heading { margin-top: 0; }
     .wine-name { font-size: 17px; line-height: 1.5; margin-bottom: 9px; overflow-wrap: anywhere; }
     .wine-detail { color: #777; font-size: 12px; line-height: 1.8; }
     #message { text-align: center; color: #888; padding: 45px 10px; font-size: 14px; }
@@ -111,9 +114,10 @@
     function renderWines() {
       const list = document.getElementById('wineList');
       list.innerHTML = '';
+      const normalize = value => String(value || '').normalize('NFKC').replace(/\\s/g, '');
       const filtered = currentCategory === 'すべて'
-        ? wines
-        : wines.filter(w => String(w.category || '').normalize('NFKC').replace(/\s/g, '') === String(currentCategory || '').normalize('NFKC').replace(/\s/g, ''));
+        ? wines.slice()
+        : wines.filter(w => normalize(w.category) === normalize(currentCategory));
       const title = categoryList.find(c => c.ja === currentCategory);
       document.getElementById('sectionTitle').textContent =
         language === 'ja' ? title.ja : title.en;
@@ -126,7 +130,26 @@
         list.appendChild(message);
         return;
       }
-      filtered.forEach(function(w) {
+
+      const typeOrder = ['赤ワイン', '白ワイン', 'オレンジワイン', 'ロゼワイン', 'スパークリングワイン', 'デザートワイン'];
+      const typeLabelEn = {
+        '赤ワイン': 'RED WINE',
+        '白ワイン': 'WHITE WINE',
+        'オレンジワイン': 'ORANGE WINE',
+        'ロゼワイン': 'ROSÉ WINE',
+        'スパークリングワイン': 'SPARKLING WINE',
+        'デザートワイン': 'DESSERT WINE'
+      };
+      const categoryLabelEn = {
+        '本日のおすすめワイン': "TODAY'S RECOMMENDATION",
+        '1週目ワイン': 'WEEK 1',
+        '2週目ワイン': 'WEEK 2',
+        '3週目ワイン': 'WEEK 3',
+        '4週目ワイン': 'WEEK 4',
+        'ボトルワイン': 'BOTTLE WINE'
+      };
+
+      function createWineCard(w) {
         const card = document.createElement('article');
         card.className = 'wine-card';
         const photo = document.createElement('div');
@@ -149,6 +172,17 @@
         type.className = 'wine-type';
         type.textContent = language === 'ja' ? (w.type || '') : (w.typeEn || w.type || '');
         info.appendChild(type);
+
+        if (currentCategory === 'すべて' && w.category) {
+          const category = document.createElement('div');
+          category.className = 'wine-category';
+          const categoryName = String(w.category).normalize('NFKC').replace(/\\s/g, '');
+          category.textContent = language === 'ja'
+            ? categoryName
+            : (categoryLabelEn[categoryName] || w.category);
+          info.appendChild(category);
+        }
+
         const name = document.createElement('div');
         name.className = 'wine-name';
         name.textContent = language === 'ja' ? (w.name || '') : (w.nameEn || w.name || '');
@@ -160,8 +194,42 @@
         detail.textContent = [vintage, region].filter(Boolean).join(' / ');
         info.appendChild(detail);
         card.appendChild(info);
-        list.appendChild(card);
-      });
+        return card;
+      }
+
+      if (currentCategory === 'すべて') {
+        const sortedTypes = typeOrder.concat(
+          [...new Set(filtered.map(w => String(w.type || '').trim()).filter(Boolean))]
+            .filter(type => !typeOrder.includes(type))
+        );
+        sortedTypes.forEach(function(typeName) {
+          const groupWines = filtered.filter(w => String(w.type || '').trim() === typeName);
+          if (!groupWines.length) return;
+          const group = document.createElement('section');
+          group.className = 'type-group';
+          const heading = document.createElement('h3');
+          heading.className = 'type-heading';
+          heading.textContent = language === 'ja'
+            ? typeName
+            : (groupWines[0].typeEn || typeLabelEn[typeName] || typeName);
+          group.appendChild(heading);
+          groupWines.forEach(w => group.appendChild(createWineCard(w)));
+          list.appendChild(group);
+        });
+        const untyped = filtered.filter(w => !String(w.type || '').trim());
+        if (untyped.length) {
+          const group = document.createElement('section');
+          group.className = 'type-group';
+          const heading = document.createElement('h3');
+          heading.className = 'type-heading';
+          heading.textContent = language === 'ja' ? 'その他' : 'OTHER';
+          group.appendChild(heading);
+          untyped.forEach(w => group.appendChild(createWineCard(w)));
+          list.appendChild(group);
+        }
+      } else {
+        filtered.forEach(w => list.appendChild(createWineCard(w)));
+      }
     }
 
     function setLanguage(value) {

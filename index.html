@@ -113,7 +113,7 @@
       list.innerHTML = '';
       const filtered = currentCategory === 'すべて'
         ? wines
-        : wines.filter(w => w.category === currentCategory);
+        : wines.filter(w => String(w.category || '').replace(/[\s　]/g, '') === String(currentCategory || '').replace(/[\s　]/g, ''));
       const title = categoryList.find(c => c.ja === currentCategory);
       document.getElementById('sectionTitle').textContent =
         language === 'ja' ? title.ja : title.en;

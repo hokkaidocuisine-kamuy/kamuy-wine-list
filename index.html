@@ -198,12 +198,15 @@
       }
 
       if (currentCategory === 'すべて') {
+        // 通常掲載ワインを種類ごとに表示し、ボトルワインは一番下にまとめる
+        const bottleWines = filtered.filter(w => normalize(w.category) === normalize('ボトルワイン'));
+        const regularWines = filtered.filter(w => normalize(w.category) !== normalize('ボトルワイン'));
         const sortedTypes = typeOrder.concat(
-          [...new Set(filtered.map(w => String(w.type || '').trim()).filter(Boolean))]
+          [...new Set(regularWines.map(w => String(w.type || '').trim()).filter(Boolean))]
             .filter(type => !typeOrder.includes(type))
         );
         sortedTypes.forEach(function(typeName) {
-          const groupWines = filtered.filter(w => String(w.type || '').trim() === typeName);
+          const groupWines = regularWines.filter(w => String(w.type || '').trim() === typeName);
           if (!groupWines.length) return;
           const group = document.createElement('section');
           group.className = 'type-group';
@@ -216,7 +219,7 @@
           groupWines.forEach(w => group.appendChild(createWineCard(w)));
           list.appendChild(group);
         });
-        const untyped = filtered.filter(w => !String(w.type || '').trim());
+        const untyped = regularWines.filter(w => !String(w.type || '').trim());
         if (untyped.length) {
           const group = document.createElement('section');
           group.className = 'type-group';
@@ -225,6 +228,16 @@
           heading.textContent = language === 'ja' ? 'その他' : 'OTHER';
           group.appendChild(heading);
           untyped.forEach(w => group.appendChild(createWineCard(w)));
+          list.appendChild(group);
+        }
+        if (bottleWines.length) {
+          const group = document.createElement('section');
+          group.className = 'type-group bottle-group';
+          const heading = document.createElement('h3');
+          heading.className = 'type-heading';
+          heading.textContent = language === 'ja' ? 'ボトルワイン' : 'BOTTLE WINE';
+          group.appendChild(heading);
+          bottleWines.forEach(w => group.appendChild(createWineCard(w)));
           list.appendChild(group);
         }
       } else {
